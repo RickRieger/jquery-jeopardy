@@ -1,7 +1,5 @@
 // counter before game starts
-console.log("============>", greyedOutSquares, intro, soundOn);
 if (soundOn && !greyedOutSquares && !intro) {
-  console.log("counter here");
   let seconds = 28;
   let el = document.getElementById("seconds-counter");
 

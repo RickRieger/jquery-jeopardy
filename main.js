@@ -38,12 +38,9 @@ function removeSquareFromJeopardyBoard(elementID) {
   $(`#${elementID}`).off("click", mainFunctionWhenSquareIsClicked);
   greyedOutSquaresIDsArray.push(elementID);
   window.localStorage.setItem("greyed-out-squares", greyedOutSquaresIDsArray);
-  console.log("The array below is a collection of 'greyed out' squares;");
-  console.log(greyedOutSquaresIDsArray);
 }
 
 function removeSquareFromJeopardyBoard2(elementID) {
-  console.log(`element ID in remove square from: ${elementID}`);
   $(`#${elementID}`).removeClass("clickable");
   $(`#${elementID}`).css("background-color", "grey");
   $(`#${elementID}`).off("click", mainFunctionWhenSquareIsClicked);
@@ -62,7 +59,7 @@ if (greyedOutSquaresIDsArray === null) {
 
 function mainFunctionWhenSquareIsClicked() {
   let elementId = $(this).attr("id");
-  console.log(`Element id that was clicked: ${elementId}`);
+  answerHandled = false; // a new question, not scored yet
 
   // makes the square greyed out and not 'clickable' by removing the class
   removeSquareFromJeopardyBoard(elementId);
@@ -78,53 +75,32 @@ function mainFunctionWhenSquareIsClicked() {
   // whatever user clicks on sets value
   dollars = $(this).text();
 
-  // transforms element's id to match corresponding category
-
-  elementId = elementId.split("");
-  elementId = elementId.slice(0, -3);
-  elementId = elementId.join("");
-  console.log(`category is (from element id): ${elementId}`);
-  console.log(`dollar value of box clicked: ${dollars}`);
-
-  // sorts all objects accordingly by dollar value into a new array
-  for (const question of ISOLATED_QUESTIONS) {
-    let regexCategory = question.category;
-    regexCategory = regexCategory.replace(/[\W_]+/g, "");
-    if (question.value === dollars && regexCategory === elementId) {
-      newQuestionsArray.push(question);
-    }
-  }
-
-  // console.log() to see the new array
-  console.log("below is the new array of questions based on user interaction:");
-  console.log(newQuestionsArray);
-
-  // isolate a random question and answer from the new array
-  questionObject = random(newQuestionsArray);
+  // Each square knows its place on the board, so its clue is just
+  // BOARD[column][row] (built in gameBoardBuild_andSound.js)
+  questionObject = BOARD[$(this).data("column")][$(this).data("row")];
   questionFocused = questionObject.question;
   correctAnswer = questionObject.answer;
 
-  // console.log() the question and answer for convenience
-  console.log(questionObject);
-  console.log(`The question is: ${questionFocused}`);
+  // The answer is logged on purpose: the intro jokes "no peeking in the
+  // console", and the README says you can look here if you're stuck
   console.log(`The answer is: ${correctAnswer}`);
 
-  //sounds played when question is selected
-  if (questionObject.round === "Double Jeopardy!") {
-    0;
+  // A Daily Double plays its own sound; other clues play the usual one
+  if (questionObject.dailyDouble) {
+    $("#double-sound")[0].play();
   } else {
     $("#populate-question-sound")[0].play();
   }
 
-  // make new DOM element to display question
-  const newItem = $(`<h3 class = "question">${questionFocused}</h3>`);
+  // make new DOM element to display question (some clues contain
+  // formatting like <i>...</i> from the original show data)
+  const newItem = $(`<h3 class = "question"></h3>`).html(
+    (questionObject.dailyDouble ? "DAILY DOUBLE! " : "") + questionFocused
+  );
 
   // display new DOM element
   timedFunctionPlaceQuestion(newItem);
   AddEventListenerAndGrabUserInput();
-
-  // clears the array for the next question
-  newQuestionsArray = [];
 }
 
 // This needs to be here for the intro/div color change
@@ -139,10 +115,10 @@ $("#clear-all").on("click", () => {
   if (sound === "true") {
     window.localStorage.clear();
     window.localStorage.setItem("sound", true);
-    window.location.href = "https://rickrieger.github.io/jquery-jeopardy/";
+    window.location.href = "./";
   } else {
     window.localStorage.clear();
     window.localStorage.setItem("sound", false);
-    window.location.href = "https://rickrieger.github.io/jquery-jeopardy/";
+    window.location.href = "./";
   }
 });
