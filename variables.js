@@ -4,12 +4,12 @@ let DIV_index_Numbers_Array = [
   22, 23, 24, 25, 26, 27, 28, 29,
 ];
 let dollars = "";
-let newQuestionsArray = [];
 let showNumbersArray = [];
 let ISOLATED_QUESTIONS = [];
 let greyedOutSquaresIDsArray = [];
 let jeopardySquaresArray = [];
 let questionObject = "";
+let answerHandled = false; // set once the current question has been scored
 let questionFocused = "";
 let correctAnswer = "";
 let userAnswer = "";

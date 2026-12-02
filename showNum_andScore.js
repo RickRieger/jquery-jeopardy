@@ -2,11 +2,21 @@
 // selected randomly (an episode of jeopardy).
 // If nothing is present, generate a random game show number.
 if (showNum === null) {
-  for (i = 0; i < QUESTIONS.length; i++) {
-    if (QUESTIONS[i].showNumber !== showNum) {
-      showNumbersArray.push(QUESTIONS[i].showNumber);
+  // Only pick episodes with a full first-round board: six categories and
+  // at least five clues at the round's dollar values. (A few episodes in
+  // the data are incomplete and would leave the board short.)
+  const firstRound = {};
+  for (const q of QUESTIONS) {
+    if (q.round === "Jeopardy!") {
+      const episode = (firstRound[q.showNumber] = firstRound[q.showNumber] || { categories: new Set(), clues: 0 });
+      episode.categories.add(String(q.category));
+      episode.clues++;
     }
-    showNum = QUESTIONS[i].showNumber;
+  }
+  for (const [number, episode] of Object.entries(firstRound)) {
+    if (episode.categories.size >= 6 && episode.clues >= 25) {
+      showNumbersArray.push(Number(number));
+    }
   }
 
   showNum = random(showNumbersArray);

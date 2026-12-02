@@ -331,3 +331,14 @@ input:checked + .slider:before {
     width: 100%;
   }
 }
+
+/* A square whose clue was never played on the show (see
+   gameBoardBuild_andSound.js): greyed out and not clickable */
+.jeopardy-children.unavailable {
+  background-color: rgb(70, 70, 110);
+  color: rgba(223, 223, 0, 0.35);
+  cursor: not-allowed;
+}
+.jeopardy-children.unavailable:hover {
+  background-color: rgb(70, 70, 110);
+}
