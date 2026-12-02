@@ -79,6 +79,7 @@ function answerIsCorrect() {
   timedFunctionRemoveQuestion();
   $("#results").text("You answered correctly. Congratulations!!!");
   updateScoreCorrect();
+  announceIfBoardFinished();
 }
 
 function answerIsNotCorrect() {
@@ -90,6 +91,16 @@ function answerIsNotCorrect() {
     `You answered incorrectly! The correct answer is ${correctAnswer}`
   );
   updateScoreIncorrect();
+  announceIfBoardFinished();
+}
+
+// When every square has been played, say so (the game used to just stop)
+function announceIfBoardFinished() {
+  if ($(".clickable").length === 0) {
+    $("#results").append(
+      document.createTextNode(` That was the last clue. Final score: $${score}. Press NEW GAME to play another episode.`)
+    );
+  }
 }
 
 function handleUserAnswer(userAnswer) {

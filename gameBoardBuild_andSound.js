@@ -99,6 +99,8 @@ ROW_VALUES.forEach((amount, row) => {
 
 const userName = window.localStorage.getItem("userName");
 
-$("#welcome-message").text(`Welcome ${userName}!`);
+// Opening this page directly (without the name form) used to say
+// "Welcome null!"
+$("#welcome-message").text(userName ? `Welcome ${userName}!` : "Welcome!");
 
 $("#clear-all").css("display", "block");

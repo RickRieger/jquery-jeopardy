@@ -38,12 +38,9 @@ function removeSquareFromJeopardyBoard(elementID) {
   $(`#${elementID}`).off("click", mainFunctionWhenSquareIsClicked);
   greyedOutSquaresIDsArray.push(elementID);
   window.localStorage.setItem("greyed-out-squares", greyedOutSquaresIDsArray);
-  console.log("The array below is a collection of 'greyed out' squares;");
-  console.log(greyedOutSquaresIDsArray);
 }
 
 function removeSquareFromJeopardyBoard2(elementID) {
-  console.log(`element ID in remove square from: ${elementID}`);
   $(`#${elementID}`).removeClass("clickable");
   $(`#${elementID}`).css("background-color", "grey");
   $(`#${elementID}`).off("click", mainFunctionWhenSquareIsClicked);
@@ -118,10 +115,10 @@ $("#clear-all").on("click", () => {
   if (sound === "true") {
     window.localStorage.clear();
     window.localStorage.setItem("sound", true);
-    window.location.href = "https://rickrieger.github.io/jquery-jeopardy/";
+    window.location.href = "./";
   } else {
     window.localStorage.clear();
     window.localStorage.setItem("sound", false);
-    window.location.href = "https://rickrieger.github.io/jquery-jeopardy/";
+    window.location.href = "./";
   }
 });

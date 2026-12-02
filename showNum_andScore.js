@@ -27,16 +27,13 @@ if (showNum === null) {
       ISOLATED_QUESTIONS.push(QUESTIONS[i]);
     }
   }
-  console.log(ISOLATED_QUESTIONS);
 } else {
   showNum = parseInt(showNum);
-  console.log("number 2");
   for (i = 0; i < QUESTIONS.length; i++) {
     if (QUESTIONS[i].showNumber === showNum) {
       ISOLATED_QUESTIONS.push(QUESTIONS[i]);
     }
   }
-  console.log(ISOLATED_QUESTIONS);
 }
 
 // Check local storage for the game score if null, set to 0

@@ -19,7 +19,6 @@ function timedFunctionCreateDivToHoldQuestion() {
     );
     $("body").append(newItem);
     $("#answer-question").on("keyup", (e) => {
-      console.log(e);
       if (e.key === "Enter") {
         $("#submit-button").click();
       }
